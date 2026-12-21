@@ -1,0 +1,165 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Uptick · MetaScalp" Width="342" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True"
+    Background="Transparent" ResizeMode="NoResize" ShowActivated="False" FontFamily="Segoe UI" FontSize="12"
+    TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" Foreground="#E9F1FA">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#C4D0E0"/><Setter Property="Background" Value="#222D40"/>
+   <Setter Property="Padding" Value="8,4"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="back" CornerRadius="5" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="back" Property="Opacity" Value=".75"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="back" Property="Opacity" Value=".55"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="icon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Width" Value="25"/><Setter Property="Height" Value="26"/>
+    <Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="0"/>
+    <Setter Property="FontSize" Value="12"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Foreground" Value="#F2F6FB"/><Setter Property="Background" Value="#0B1220"/>
+   <Setter Property="CaretBrush" Value="White"/><Setter Property="BorderBrush" Value="#3C506F"/>
+   <Setter Property="Padding" Value="5,3"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+ </Window.Resources>
+ <Grid>
+  <Border x:Name="tint" Background="#C4111925" CornerRadius="12"/>
+  <Border x:Name="art" CornerRadius="12" IsHitTestVisible="False"/>
+ <Border CornerRadius="12" BorderBrush="#803D526E" BorderThickness="1" Background="#01000000">
+  <Grid x:Name="surface">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Grid x:Name="header" Background="Transparent" Height="38" Margin="12,0,6,0" Cursor="SizeAll">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Path Stroke="#51E0BB" StrokeThickness="2.2" StrokeLineJoin="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round" VerticalAlignment="Center" Data="M0,12 L5,12 5,7 11,7 11,2 17,2"/>
+     <TextBlock Text="Uptick" Margin="9,0,12,1" FontSize="15" FontWeight="SemiBold"/>
+     <Ellipse x:Name="vpsDot" Width="6" Height="6" Fill="#E8AE63" VerticalAlignment="Center"/>
+     <TextBlock x:Name="vps" Text="Связь…" VerticalAlignment="Center" Margin="5,1,0,0" Foreground="#D7E2EE" FontSize="11" MaxWidth="66" TextTrimming="CharacterEllipsis"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+     <Button x:Name="keyButton" Visibility="Collapsed" Style="{StaticResource icon}" ToolTip="Личный ключ" Content="&#xE8D7;"/>
+     <Button x:Name="paint" Style="{StaticResource icon}" ToolTip="Оформление · фон, GIF и текст" Content="&#xE790;"/>
+     <Button x:Name="audio" Style="{StaticResource icon}" ToolTip="Звук крупных сигналов" Content="&#xE767;"/>
+     <Button x:Name="gear" Style="{StaticResource icon}" ToolTip="Привязка и настройки" Content="&#xE713;"/>
+     <Button x:Name="mini" Style="{StaticResource icon}" ToolTip="Свернуть" Content="&#xE921;"/>
+     <Button x:Name="quit" Style="{StaticResource icon}" ToolTip="Закрыть виджет" Content="&#xE8BB;"/>
+    </StackPanel>
+   </Grid>
+   <Grid Grid.Row="1" Margin="12,0,12,8">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Button x:Name="link" HorizontalContentAlignment="Stretch" ToolTip="Выбрать привязку MetaScalp">
+     <StackPanel Orientation="Horizontal">
+      <Ellipse x:Name="msDot" Width="6" Height="6" Fill="#E8AE63"/>
+      <TextBlock Margin="7,0,9,0" Text="MetaScalp"/>
+      <TextBlock x:Name="groupLabel" Foreground="#F6FAFF" FontWeight="SemiBold" Text="012"/>
+      <TextBlock Text="&#xE70D;" FontSize="9" FontFamily="Segoe MDL2 Assets" Margin="9,4,0,0"/>
+     </StackPanel>
+    </Button>
+    <Button Grid.Column="2" x:Name="mode" Width="135" ToolTip="Переключить автооткрытие" Content="Авто · все"/>
+   </Grid>
+   <ScrollViewer Grid.Row="2" x:Name="body" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+   <StackPanel>
+   <Border x:Name="access" Visibility="Collapsed" Background="#FC111925" Padding="13" CornerRadius="8">
+    <StackPanel>
+     <TextBlock Text="Личный ключ" FontWeight="SemiBold" FontSize="15"/>
+     <TextBlock x:Name="keyMessage" Margin="0,6,0,9" Foreground="#BDCCDF" TextWrapping="Wrap"/>
+     <PasswordBox x:Name="keyBox" Background="#070F1D" Foreground="#BBDFFF" CaretBrush="White" BorderBrush="#405675" Padding="6" MaxLength="85"/>
+     <UniformGrid Rows="1" Columns="2" Margin="0,9,0,0"><Button x:Name="goBot" Content="Открыть Telegram" Margin="0,0,4,0"/><Button x:Name="enterKey" Content="Подключиться" Background="#57E4BF" Foreground="#0D2731" Margin="4,0,0,0"/></UniformGrid>
+    </StackPanel>
+   </Border>
+   <Border x:Name="design" Visibility="Collapsed" Background="#FD101927" CornerRadius="8" Padding="12,10">
+    <StackPanel>
+     <Grid Margin="0,0,0,10">
+      <TextBlock Text="Оформление" FontWeight="SemiBold" FontSize="15"/>
+      <Button x:Name="reset" Content="Сбросить" HorizontalAlignment="Right" FontSize="11" Padding="7,3"/>
+     </Grid>
+     <UniformGrid Rows="1" Columns="2" Height="29">
+      <Button x:Name="backTab" Content="Фон виджета" Margin="0,0,3,0"/>
+      <Button x:Name="fontTab" Content="Текст и сигналы" Margin="3,0,0,0"/>
+     </UniformGrid>
+     <StackPanel x:Name="backPage" Margin="0,12,0,0">
+      <Grid>
+       <TextBlock Text="Цвет фона" VerticalAlignment="Center"/>
+       <StackPanel x:Name="backColors" Orientation="Horizontal" HorizontalAlignment="Right"/>
+      </Grid>
+      <StackPanel x:Name="backSliders" Margin="0,5,0,0"/>
+      <Border Background="#243349" Height="1" Margin="0,11"/>
+      <Grid Height="28">
+       <Button x:Name="choose" Content="Выбрать GIF или фото" HorizontalAlignment="Left" Width="177"/>
+       <Button x:Name="clear" Content="Убрать" HorizontalAlignment="Right" Width="80"/>
+      </Grid>
+      <TextBlock x:Name="imageName" Foreground="#9CABBF" TextTrimming="CharacterEllipsis" Margin="0,6,0,3" FontSize="11"/>
+      <StackPanel x:Name="picSliders"/>
+      <UniformGrid Rows="1" Columns="2" Margin="0,8,0,0">
+       <Button x:Name="shared" Content="Общий фон" Margin="0,0,3,0"/>
+       <Button x:Name="each" Content="На каждом алерте" Margin="3,0,0,0"/>
+      </UniformGrid>
+     </StackPanel>
+     <StackPanel x:Name="fontPage" Visibility="Collapsed" Margin="0,12,0,0">
+      <Grid><TextBlock Text="Цвет текста" VerticalAlignment="Center"/><StackPanel x:Name="fontColors" Orientation="Horizontal" HorizontalAlignment="Right"/></Grid>
+      <Button x:Name="fontPick" Margin="0,10,0,4"/>
+      <StackPanel x:Name="textSliders"/>
+      <UniformGrid Rows="1" Columns="3" Margin="0,8,0,0">
+       <Button x:Name="glow" Content="Подсветка"/><Button x:Name="upColor" Content="↑ Аптик" Margin="4,0"/><Button x:Name="downColor" Content="↓ Даунтик"/>
+      </UniformGrid>
+     </StackPanel>
+     <UniformGrid Rows="1" Columns="2" Height="30" Margin="0,13,0,0">
+      <Button x:Name="cancelLook" Content="Отмена" Margin="0,0,3,0"/>
+      <Button x:Name="saveLook" Content="Сохранить" Background="#57E4BF" Foreground="#0D2731" FontWeight="SemiBold" Margin="3,0,0,0"/>
+     </UniformGrid>
+     <TextBlock Text="Предпросмотр  ·  примеры без переключения" Margin="0,9,0,0" FontSize="11" Foreground="#96AAC4"/>
+    </StackPanel>
+   </Border>
+   <StackPanel x:Name="examples" Visibility="Collapsed" Margin="7,5,7,0"/>
+   <Border x:Name="settings" Background="#FC111925" Visibility="Collapsed" BorderThickness="0,1" BorderBrush="#2A384D" Padding="12,10">
+    <StackPanel>
+     <Grid Height="29">
+      <TextBlock Text="Привязка стакана" VerticalAlignment="Center" FontWeight="SemiBold"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+       <Button x:Name="minus" Content="−" Width="28"/>
+       <TextBox x:Name="group" MaxLength="3" Width="51" HorizontalContentAlignment="Center" Margin="4,0" FontWeight="SemiBold" FontSize="14"/>
+       <Button x:Name="plus" Content="+" Width="28"/>
+      </StackPanel>
+     </Grid>
+     <TextBlock Margin="0,7,0,10" Foreground="#A8B9CE" TextWrapping="Wrap" Text="Укажи номер Link от 001 до 500. MetaScalp передаёт тикер группе и активному окну."/>
+     <TextBlock Text="Открывать стакан" Margin="0,0,0,5" FontWeight="SemiBold"/>
+     <UniformGrid Rows="1" Columns="3" Height="28">
+      <Button x:Name="all" Content="Все сигналы"/><Button x:Name="large" Margin="4,0" Content="Крупные"/><Button x:Name="manual" Content="По клику"/>
+     </UniformGrid>
+     <TextBlock Text="Сигналы" Margin="0,10,0,5" FontWeight="SemiBold"/>
+     <UniformGrid Rows="1" Columns="3" Height="28">
+      <Button x:Name="both" Content="Все рынки"/><Button x:Name="perp" Margin="4,0" Content="Фьючерсы"/><Button x:Name="spot" Content="Спот"/>
+     </UniformGrid>
+     <Grid Margin="0,11,0,0">
+      <Button x:Name="top" Content="Поверх окон" HorizontalAlignment="Left" Width="119"/>
+      <Button x:Name="done" Content="Применить" HorizontalAlignment="Right" FontWeight="SemiBold" Background="#57E4BF" Foreground="#0D2731" Width="136"/>
+     </Grid>
+     <TextBlock Text="Проверка стакана" Margin="0,12,0,5" FontWeight="SemiBold"/>
+     <Grid Height="29">
+      <TextBox x:Name="testTicker" Text="BYBIT:BTCUSDT.p" Margin="0,0,105,0" MaxLength="65"/>
+      <Button x:Name="test" Content="Открыть" HorizontalAlignment="Right" Width="98" ToolTip="Сменить тикер в MetaScalp на указанный"/>
+     </Grid>
+     <TextBlock Text="Суффикс .p — фьючерсы. Без него — спот." Foreground="#A8B9CE" Margin="0,4,0,0" FontSize="11"/>
+    </StackPanel>
+   </Border>
+   <StackPanel x:Name="rows" Margin="7,0"/>
+   <Grid x:Name="empty" Height="36" Margin="13,0">
+    <Path Data="M0,8 L7,8 10,3 14,12 18,5 21,8 28,8" Stroke="#5D7697" StrokeThickness="1.5" StrokeLineJoin="Round" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+    <TextBlock x:Name="idle" Text="Жду сигналов" Foreground="#9CABBF" VerticalAlignment="Center" Margin="39,0,0,0"/>
+   </Grid>
+   <Border x:Name="noteBar" Padding="12,6,12,8" Background="Transparent" Visibility="Collapsed">
+    <TextBlock x:Name="note" TextWrapping="Wrap" Foreground="#68DBBE"/>
+   </Border>
+   </StackPanel>
+   </ScrollViewer>
+  </Grid>
+ </Border>
+ <Grid x:Name="grip" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" Width="20" Height="20" Cursor="SizeNWSE" ToolTip="Зажми ПКМ и тяни · Двойной клик ПКМ — авторазмер">
+  <Path Data="M3,16 L16,3 M9,16 L16,9" Stroke="#CF8EADC4" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+ </Grid>
+ </Grid>
+</Window>

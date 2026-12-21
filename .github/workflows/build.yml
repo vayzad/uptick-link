@@ -1,0 +1,42 @@
+name: Windows build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+  artifact-metadata: write
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - name: Check out client
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile, test and compare release hashes
+        shell: powershell
+        run: |
+          .\build.ps1
+          if ((Get-FileHash out\SHA256SUMS.txt).Hash -ne (Get-FileHash SHA256SUMS.txt).Hash) {
+            throw 'Rebuilt binaries differ from the committed checksums'
+          }
+      - name: Upload the tested client and checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: uptick-link-windows
+          path: |
+            out/Uptick-Link-1.1.0-win-x64.zip
+            out/UptickLink.exe
+            out/SHA256SUMS.txt
+          if-no-files-found: error
+      - name: Generate signed build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            out/Uptick-Link-1.1.0-win-x64.zip
+            out/UptickLink.exe

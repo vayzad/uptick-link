@@ -1,0 +1,7 @@
+/out/
+/.cache/
+/settings.json
+*.log
+*.exe
+*.zip
+*.dat
